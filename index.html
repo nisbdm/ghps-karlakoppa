@@ -1,0 +1,165 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GHPS KARLAKOPPA | Government School</title>
+  <meta name="description" content="Official website of Government Higher Primary School Karlakoppa.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="header">
+  <div class="container nav">
+    <a href="#home" class="brand">
+      <img src="images/logo.png" alt="School Logo"
+           onerror="this.style.display='none'">
+      <div>
+        <h2>GHPS KARLAKOPPA</h2>
+        <small>Government Higher Primary School</small>
+      </div>
+    </a>
+
+    <button class="menu-btn" id="menuBtn"
+            aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+    <nav id="navMenu">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#facilities">Facilities</a>
+      <a href="#notices">Notices</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#admission">Admission</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="hero-content container">
+    <span class="tag">WELCOME TO OUR SCHOOL</span>
+    <h1>Learning Today,<br>Leading Tomorrow</h1>
+    <h2>ಗುಣಮಟ್ಟದ ಶಿಕ್ಷಣವೇ ನಮ್ಮ ಗುರಿ</h2>
+    <p>Education, Discipline, Knowledge and Values.</p>
+    <a class="btn" href="#about">Explore Our School</a>
+    <a class="btn btn-outline" href="#admission">Admission Enquiry</a>
+  </div>
+</section>
+
+<section class="section container" id="about">
+  <div class="section-title">
+    <span>WHO WE ARE</span>
+    <h2>About Our School</h2>
+  </div>
+  <div class="about-grid">
+    <img src="images/school.jpg" alt="GHPS Karlakoppa School">
+    <div>
+      <h3>ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ</h3>
+      <p>
+        Welcome to Government Higher Primary School Karlakoppa.
+        We provide quality education and encourage students to
+        develop knowledge, creativity, discipline and confidence.
+      </p>
+      <p>
+        Our aim is to provide an inclusive and joyful learning
+        environment for every child.
+      </p>
+      <a href="#contact" class="text-link">Contact Our School →</a>
+    </div>
+  </div>
+</section>
+
+<section class="section light-bg" id="facilities">
+  <div class="container">
+    <div class="section-title">
+      <span>LEARNING ENVIRONMENT</span>
+      <h2>Our Facilities</h2>
+    </div>
+    <div class="cards" id="facilityList"></div>
+  </div>
+</section>
+
+<section class="section container" id="notices">
+  <div class="section-title">
+    <span>STAY UPDATED</span>
+    <h2>Latest Notices & Announcements</h2>
+  </div>
+  <div id="noticeList" class="notice-list"></div>
+</section>
+
+<section class="section light-bg" id="gallery">
+  <div class="container">
+    <div class="section-title">
+      <span>SCHOOL MEMORIES</span>
+      <h2>Photo Gallery</h2>
+    </div>
+    <div class="gallery" id="galleryList"></div>
+  </div>
+</section>
+
+<section class="section container" id="admission">
+  <div class="section-title">
+    <span>JOIN OUR SCHOOL</span>
+    <h2>Admission Enquiry</h2>
+    <p>Fill in the form to send an admission enquiry.</p>
+  </div>
+
+  <form id="admissionForm" class="admission-form">
+    <div class="form-grid">
+      <label>Student Name
+        <input name="studentName" required placeholder="Enter student name">
+      </label>
+      <label>Parent / Guardian Name
+        <input name="parentName" required placeholder="Enter parent name">
+      </label>
+      <label>Mobile Number
+        <input name="mobile" type="tel" pattern="[0-9]{10}"
+               required placeholder="10 digit mobile number">
+      </label>
+      <label>Admission Class
+        <select name="className" required>
+          <option value="">Select class</option>
+          <option>1st Standard</option>
+          <option>2nd Standard</option>
+          <option>3rd Standard</option>
+          <option>4th Standard</option>
+          <option>5th Standard</option>
+          <option>6th Standard</option>
+          <option>7th Standard</option>
+        </select>
+      </label>
+    </div>
+    <button type="submit" class="btn">Submit Enquiry</button>
+    <p id="formMessage" role="status"></p>
+  </form>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <span class="tag">GET IN TOUCH</span>
+      <h2>Contact Our School</h2>
+      <p>ಸರಕಾರಿ ಹಿರಿಯ ಪ್ರಾಥಮಿಕ ಶಾಲೆ ಕರ್ಲಕೊಪ್ಪ</p>
+      <p>Taluk: Badami, District: Bagalkot, Karnataka</p>
+    </div>
+    <div>
+      <h3>Quick Links</h3>
+      <a href="#home">Home</a>
+      <a href="#about">About School</a>
+      <a href="#admission">Admission Enquiry</a>
+      <a href="#gallery">Photo Gallery</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p>© <span id="year"></span> GHPS KARLAKOPPA. All Rights Reserved.</p>
+  <p>Designed with care for quality education.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
