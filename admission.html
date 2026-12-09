@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>GHPS KARLAKOPPA - Admission Form</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #eef4f8;
+    margin: 0;
+    padding: 20px;
+}
+
+.container {
+    max-width: 550px;
+    margin: auto;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 15px #bbb;
+}
+
+h2 {
+    text-align: center;
+    color: #176b35;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    box-sizing: border-box;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 22px;
+    background: #16843c;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 17px;
+    cursor: pointer;
+}
+
+button:disabled {
+    background: gray;
+}
+
+#message {
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>GHPS KARLAKOPPA</h2>
+<h3 style="text-align:center">Student Admission Form 2026-27</h3>
+
+<form id="admissionForm">
+
+<label>Student Name</label>
+<input type="text" id="studentName"
+       maxlength="100" required>
+
+<label>Father Name</label>
+<input type="text" id="fatherName"
+       maxlength="100" required>
+
+<label>Mother Name</label>
+<input type="text" id="motherName"
+       maxlength="100" required>
+
+<label>Date of Birth</label>
+<input type="date" id="dob" required>
+
+<label>Gender</label>
+<select id="gender" required>
+    <option value="">Select Gender</option>
+    <option value="Male">Male</option>
+    <option value="Female">Female</option>
+    <option value="Other">Other</option>
+</select>
+
+<label>Admission Class</label>
+<select id="className" required>
+    <option value="">Select Class</option>
+    <option value="1">Class 1</option>
+    <option value="2">Class 2</option>
+    <option value="3">Class 3</option>
+    <option value="4">Class 4</option>
+    <option value="5">Class 5</option>
+    <option value="6">Class 6</option>
+    <option value="7">Class 7</option>
+</select>
+
+<label>
+<input type="checkbox" id="consent"
+       required style="width:auto">
+I confirm that the information is correct.
+</label>
+
+<button type="submit" id="saveButton">
+Submit Admission
+</button>
+
+</form>
+
+<p id="message"></p>
+
+</div>
+
+<script>
+
+// PASTE YOUR GOOGLE APPS SCRIPT URL HERE
+const SCRIPT_URL = "YOUR_GOOGLE_SCRIPT_WEB_APP_URL";
+
+const form = document.getElementById("admissionForm");
+const button = document.getElementById("saveButton");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    if (SCRIPT_URL.includes("YOUR_GOOGLE")) {
+        alert("Please add your Google Script URL.");
+        return;
+    }
+
+    const data = {
+        studentName: document.getElementById("studentName").value.trim(),
+        fatherName: document.getElementById("fatherName").value.trim(),
+        motherName: document.getElementById("motherName").value.trim(),
+        dob: document.getElementById("dob").value,
+        gender: document.getElementById("gender").value,
+        className: document.getElementById("className").value
+    };
+
+    button.disabled = true;
+    button.textContent = "Submitting...";
+    message.textContent = "";
+
+    try {
+
+        await fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: {
+                "Content-Type": "text/plain;charset=utf-8"
+            },
+            body: JSON.stringify(data)
+        });
+
+        message.style.color = "green";
+        message.textContent =
+            "Form sent. Please verify the entry in the school records.";
+
+        form.reset();
+
+    } catch (error) {
+
+        message.style.color = "red";
+        message.textContent =
+            "Network error. Please try again.";
+
+    } finally {
+
+        button.disabled = false;
+        button.textContent = "Submit Admission";
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
