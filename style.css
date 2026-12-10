@@ -268,16 +268,7 @@ nav a:hover { color: var(--green); }
   .gallery img {
     height: 150px;
   }
-}
-/* DESKTOP */
-@media (max-width: 600px) {
-  .gallery {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
 
-  .gallery img {
-    height: 150px;
 }
 
 .admission-form {
