@@ -37,7 +37,7 @@ body {
 }
 
 .nav {
-  min-height: 78px;
+  min-height: 58px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -53,8 +53,8 @@ body {
 }
 
 .brand img {
-  width: 48px;
-  height: 48px;
+  width: 28px;
+  height: 28px;
   object-fit: contain;
 }
 
@@ -252,14 +252,14 @@ nav a:hover { color: var(--green); }
 }
 
 /* TABLET */
-@media (max-width: 850px) {
+@media (max-width: 1000px) {
   .gallery {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 /* MOBILE */
-@media (max-width: 850px) {
+@media (max-width: 1000px) {
   .gallery {
     grid-template-columns: repeat(2, 1fr);
     gap: 10px;
